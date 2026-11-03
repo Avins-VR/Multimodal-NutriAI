@@ -15,6 +15,7 @@ import requests
 import markdown
 import bleach
 import html
+from pathlib import Path
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -22,11 +23,21 @@ load_dotenv()
 # ================================
 # PAGE SETTINGS
 # ================================
+# st.set_page_config(
+#     page_title="Multimodal NutriAI",
+#     page_icon="🌿",
+#     layout="wide",
+#     initial_sidebar_state="expanded"
+# )
+
+BASE_DIR = Path(__file__).resolve().parent
+LOGO_PATH = BASE_DIR / "assets" / "logo.png"
+
 st.set_page_config(
     page_title="Multimodal NutriAI",
-    page_icon="🌿",
+    page_icon=str(LOGO_PATH),
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed",
 )
 
 MODEL_PATH = "image_model.pth"
