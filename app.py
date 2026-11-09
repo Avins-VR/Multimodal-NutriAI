@@ -45,7 +45,7 @@ st.set_page_config(
     page_title="Multimodal NutriAI",
     page_icon=f"data:image/png;base64,{LOGO_B64}",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 
 MODEL_PATH = "image_model.pth"
@@ -70,11 +70,21 @@ st.markdown("""
     /* ── Reset & Base ── */
     /* Remove Streamlit header completely */
     header[data-testid="stHeader"] {
-        display: none !important;
+        background: transparent !important;
+        height: 0 !important;
+        min-height: 0 !important;
     }
 
-    [data-testid="stToolbar"] {
-        display: none !important;
+    /* Keep the sidebar expand (>>) button always reachable */
+    [data-testid="stExpandSidebarButton"],
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="collapsedControl"] {
+        display: flex !important;
+        visibility: visible !important;
+        position: fixed !important;
+        top: 14px !important;
+        left: 14px !important;
+        z-index: 999999 !important;
     }
 
     #MainMenu {
