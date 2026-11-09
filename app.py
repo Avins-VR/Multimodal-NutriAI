@@ -15,6 +15,7 @@ import requests
 import markdown
 import bleach
 import html
+import base64
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -32,10 +33,17 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 LOGO_PATH = BASE_DIR / "assets" / "logo.png"
+def get_logo_base64(path):
+    try:
+        with open(path, "rb") as f:
+            return base64.b64encode(f.read()).decode()
+    except Exception:
+        return ""
 
+LOGO_B64 = get_logo_base64(LOGO_PATH)
 st.set_page_config(
     page_title="Multimodal NutriAI",
-    page_icon=str(LOGO_PATH),
+    page_icon=f"data:image/png;base64,{LOGO_B64}",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -135,6 +143,13 @@ st.markdown("""
         line-height: 1;
     }
 
+    .sidebar-brand-logo {
+        height: 2.2rem;
+        width: auto;
+        display: block;
+        object-fit: contain;
+    }
+    
     .sidebar-brand-title {
         font-family: 'DM Serif Display', serif;
         color: #7dd9a8;
@@ -867,6 +882,9 @@ st.markdown("""
         .sidebar-brand-icon {
             font-size: 1.5rem;
         }
+        .sidebar-brand-logo {
+            height: 1.8rem;
+        }
 
         .sidebar-brand-title {
             font-size: 1rem;
@@ -1187,9 +1205,9 @@ if "chat_input_key" not in st.session_state:
 with st.sidebar:
 
     # ── Brand strip ──
-    st.markdown("""
+    st.markdown(f"""
     <div class="sidebar-brand">
-        <div class="sidebar-brand-icon">🌿</div>
+        <div class="sidebar-brand-icon"><img class="sidebar-brand-logo" src="data:image/png;base64,{LOGO_B64}" alt="NutriAI logo"></div>
         <div class="sidebar-brand-title">Multimodal NutriAI</div>
         <div class="sidebar-brand-sub">Nutrient Intelligence System</div>
     </div>
