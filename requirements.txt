@@ -3,7 +3,7 @@ torch
 torchvision
 numpy
 pandas
-Scikit-learn: 1.4.2
+scikit-learn==1.4.2
 opencv-python-headless
 Pillow
 joblib
